@@ -483,8 +483,13 @@ def admin_users():
     if not current_user.is_admin:
         flash('Access denied. Admin privileges required.', 'danger')
         return redirect(url_for('index'))
-    users = User.query.all()
-    return render_template('admin_users.html', users=users)
+    try:
+        users = User.query.all()
+        return render_template('admin_users.html', users=users)
+    except Exception as e:
+        print(f"Error fetching users: {str(e)}")
+        flash('Error fetching users. Please try again.', 'danger')
+        return redirect(url_for('index'))
 
 @app.route('/admin/users/<int:user_id>')
 @login_required
